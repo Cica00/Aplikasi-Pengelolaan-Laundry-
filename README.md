@@ -1,7 +1,1 @@
 ﻿# Aplikasi-Pengelolaan-Laundry-
-package main
-
-import ("fmt")
-
-func main() {
-  var ulang, isMember, JenisLayanan, paketMember
