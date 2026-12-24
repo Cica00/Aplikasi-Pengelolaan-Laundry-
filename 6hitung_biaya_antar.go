@@ -1,6 +1,5 @@
 package main
 
-// Flowgorithm: HitungBiayaAntar
 func HitungBiayaAntar(jarak float64) float64 {
 	var biayaAntar, sisaJarak float64
 	biayaAntar = 7000

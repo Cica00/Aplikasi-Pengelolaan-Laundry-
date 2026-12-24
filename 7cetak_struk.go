@@ -1,8 +1,6 @@
 package main
 
 import "fmt"
-
-// Flowgorithm: CetakStruk
 func CetakStruk(nama string, namaLayanan string, estimasi string, berat float64, tarif float64, pakaiKuota int, kuotaTerpakai float64, sisaKuotaBaru float64, kelebihanKg float64, biayaKiloan float64, rincianItem string, biayaItem float64, subtotal float64, ketDiskon string, diskon float64, jarak float64, biayaAntar float64, total float64) {
 	var kelipatan int
 	fmt.Println("=== STRUK LAUNDRY ===")

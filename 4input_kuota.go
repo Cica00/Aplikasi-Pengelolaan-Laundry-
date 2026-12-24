@@ -2,7 +2,6 @@ package main
 
 import "fmt"
 
-// Flowgorithm: InputKuota
 func InputKuota() float64 {
 	var sisaKuota float64
 	fmt.Println("Masukkan sisa kuota member (kg, min 0):")
