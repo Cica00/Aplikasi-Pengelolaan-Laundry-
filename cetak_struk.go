@@ -39,4 +39,4 @@ func CetakStruk(nama, namaLayanan, estimasi string, berat, tarif float64, pakaiK
 	}
 	fmt.Println("Biaya antar-jemput: Rp", biayaAntar)
 	fmt.Println("TOTAL BAYAR: Rp", total)
-}
+}go 
