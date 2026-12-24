@@ -1,35 +1,42 @@
 package main
 
 import "fmt"
-func CetakStruk(nama string, namaLayanan string, estimasi string, berat float64, tarif float64, pakaiKuota int, kuotaTerpakai float64, sisaKuotaBaru float64, kelebihanKg float64, biayaKiloan float64, rincianItem string, biayaItem float64, subtotal float64, ketDiskon string, diskon float64, jarak float64, biayaAntar float64, total float64) {
-	var kelipatan int
+
+func CetakStruk(nama, namaLayanan, estimasi string, berat, tarif float64, pakaiKuota int, kuotaTerpakai, sisaKuotaBaru, kelebihanKg, biayaPaket, biayaKiloan, biayaKiloanBersih float64, rincianItem string, biayaItem, subtotal float64, ketDiskon string, diskon, jarak, biayaAntar, total float64) {
 	fmt.Println("=== STRUK LAUNDRY ===")
-	fmt.Println(fmt.Sprint("Nama: ", nama))
-	fmt.Println(fmt.Sprint("Layanan: ", namaLayanan))
+	fmt.Println("Nama:", nama)
+	fmt.Println("Layanan:", namaLayanan)
 	if namaLayanan != "Tidak ada" {
-		fmt.Println(fmt.Sprint("Estimasi: ", estimasi))
+		fmt.Println("Estimasi:", estimasi)
 		if pakaiKuota == 1 {
-			fmt.Println(fmt.Sprint("Berat: ", berat, " kg | Kuota terpakai: ", kuotaTerpakai, " kg"))
-			fmt.Println(fmt.Sprint("Sisa kuota baru: ", sisaKuotaBaru, " kg (unlimited sampai kuota habis)"))
+			fmt.Println("Kuota awal:", kuotaTerpakai+sisaKuotaBaru, "kg")
+			fmt.Println("Berat:", berat, "kg | Kuota terpakai:", kuotaTerpakai, "kg")
+			fmt.Println("Sisa kuota baru:", sisaKuotaBaru, "kg (unlimited sampai kuota habis)")
 			if kelebihanKg > 0 {
-				fmt.Println(fmt.Sprint("Kelebihan: ", kelebihanKg, " kg (Rp7000/kg)"))
+				fmt.Println("Kelebihan:", kelebihanKg, "kg (Rp7000/kg)")
 			}
 		} else {
-			fmt.Println(fmt.Sprint("Berat/Kuota: ", berat, " kg | Tarif normal: Rp", tarif, "/kg"))
+			fmt.Println("Berat:", berat, "kg | Tarif: Rp", tarif, "/kg")
 		}
-		fmt.Println(fmt.Sprint("Biaya kiloan (normal): Rp", biayaKiloan))
+		if biayaPaket > 0 {
+			fmt.Println("Harga paket member: Rp", biayaPaket)
+		}
+		fmt.Println("Biaya laundry kiloan (normal): Rp", biayaKiloan)
+		fmt.Println("Promo/Diskon:", ketDiskon)
+		fmt.Println("Diskon (khusus kiloan): -Rp", diskon)
+		fmt.Println("Biaya laundry kiloan (setelah diskon): Rp", biayaKiloanBersih)
+	} else {
+		fmt.Println("Promo/Diskon:", ketDiskon)
 	}
 	if rincianItem != "" {
-		fmt.Println(fmt.Sprint("Item khusus: ", rincianItem))
-		fmt.Println(fmt.Sprint("Biaya item: Rp", biayaItem))
+		fmt.Println("Item khusus (tanpa diskon):", rincianItem)
+		fmt.Println("Biaya item khusus: Rp", biayaItem)
 	}
-	fmt.Println(fmt.Sprint("Subtotal: Rp", subtotal))
-	fmt.Println(fmt.Sprint("Promo/Diskon: ", ketDiskon))
-	fmt.Println(fmt.Sprint("Diskon: Rp", diskon))
+	fmt.Println("Subtotal (paket + kiloan + item): Rp", subtotal)
 	if jarak > 0 {
-		kelipatan = int((biayaAntar - 7000) / 2000)
-		fmt.Println(fmt.Sprint("Jarak: ", jarak, " km (+", kelipatan, " x 5 km)"))
+		kelipatan := int((biayaAntar - 7000) / 2000)
+		fmt.Println("Jarak:", jarak, "km (+", kelipatan, "x 5 km)")
 	}
-	fmt.Println(fmt.Sprint("Biaya antar-jemput: Rp", biayaAntar))
-	fmt.Println(fmt.Sprint("TOTAL BAYAR: Rp", total))
+	fmt.Println("Biaya antar-jemput: Rp", biayaAntar)
+	fmt.Println("TOTAL BAYAR: Rp", total)
 }

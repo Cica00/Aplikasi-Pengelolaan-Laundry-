@@ -7,27 +7,36 @@ import (
 	"os"
 	"strconv"
 	"strings"
-) 
+)
+
 func main() {
-	var nama, namaLayanan, estimasi, namaItem, rincianItem, ketDiskon string
-	var ulang, layanan, opsiMember, isMember, pakaiKuota, tambahItem, jenisItem, jumlahPcs, antarJemput int
-	var berat, sisaKuota, kuotaTerpakai, sisaKuotaBaru, kelebihanKg, tarif, biayaKiloan, luasKarpet, hargaSatuan, subtotalItem, biayaItem, subtotal, diskon, jarak, biayaAntar, total float64
+	var nama, namaLayanan, namaPaket, estimasi, namaItem, rincianItem, ketDiskon string
+	var ulang, layanan, jenisMember, tujuanMember, isMember, pakaiKuota, pakaiSekarang, tambahItem, jenisItem, jumlahPcs, antarJemput int
+	var berat, sisaKuota, kuotaAwal, kuotaTerpakai, sisaKuotaBaru, kelebihanKg, tarif, hargaPaket, biayaPaket, biayaKenaDiskon, biayaKiloan, biayaKiloanBersih, luasKarpet, hargaSatuan, subtotalItem, biayaItem, subtotal, diskon, jarak, biayaAntar, total float64
 	ulang = 1
 	for ulang == 1 {
 		namaLayanan = "Tidak ada"
+		namaPaket = ""
 		estimasi = "-"
 		rincianItem = ""
-		ketDiskon = "Promo khusus member"
-		opsiMember = 0
+		ketDiskon = "Tidak ada (promo khusus member)"
+		jenisMember = 0
+		tujuanMember = 0
 		isMember = 0
 		pakaiKuota = 0
+		pakaiSekarang = 0
 		berat = 0
 		sisaKuota = 0
+		kuotaAwal = 0
 		kuotaTerpakai = 0
 		sisaKuotaBaru = 0
 		kelebihanKg = 0
 		tarif = 0
+		hargaPaket = 0
+		biayaPaket = 0
+		biayaKenaDiskon = 0
 		biayaKiloan = 0
+		biayaKiloanBersih = 0
 		biayaItem = 0
 		subtotal = 0
 		diskon = 0
@@ -36,7 +45,7 @@ func main() {
 		total = 0
 		fmt.Println("Masukkan nama pelanggan:")
 		nama = bacaString()
-		layanan = PilihMenu("Layanan: 1. Cuci&Setrika Reg (Rp7000/kg, 2-3hr) | 2. Cuci&Setrika Eks (Rp9500/kg, 1hr) | 3. Cuci&Lipat Reg (Rp6000/kg, 2-3hr) | 4. Cuci&Lipat Eks (Rp8500/kg, 1hr) | 5. Member C&S diskon 10% (Rp6300/kg) | 6. Tidak ada", 6)
+		layanan = PilihMenu("Layanan: 1. Cuci&Setrika Reg (Rp7000/kg, 2-3hr) | 2. Cuci&Setrika Eks (Rp9500/kg, 1hr) | 3. Cuci&Lipat Reg (Rp6000/kg, 2-3hr) | 4. Cuci&Lipat Eks (Rp8500/kg, 1hr) | 5. Member Cuci&Setrika diskon 10% (Rp6300/kg) | 6. Tidak ada", 6)
 		if layanan <= 4 {
 			berat = InputPositif("Masukkan berat laundry (kg, harus > 0):")
 			if layanan == 1 {
@@ -64,51 +73,53 @@ func main() {
 		} else {
 			if layanan == 5 {
 				isMember = 1
-				opsiMember = PilihMenu("Member diskon 10% (unlimited sampai kuota habis): 1. Silver Rp126000/20kg | 2. Gold Rp252000/40kg | 3. Platinum Rp630000/100kg | 4. Pakai Kuota | 5. Tarif Langsung Rp6300/kg", 5)
 				tarif = 7000
-				if opsiMember == 1 {
-					namaLayanan = "Member Silver (kuota 20 kg, unlimited sampai kuota habis)"
-					estimasi = "1-3 hari"
-					berat = 20
-					biayaKiloan = berat * tarif
+				pakaiKuota = 1
+				estimasi = "1-3 hari"
+				jenisMember = PilihMenu("Pilih Member (diskon 10%, unlimited sampai kuota habis): 1. Silver Rp126000/20kg | 2. Gold Rp252000/40kg | 3. Platinum Rp630000/100kg", 3)
+				if jenisMember == 1 {
+					namaPaket = "Silver"
+					kuotaAwal = 20
+					hargaPaket = 126000
 				} else {
-					if opsiMember == 2 {
-						namaLayanan = "Member Gold (kuota 40 kg, unlimited sampai kuota habis)"
-						estimasi = "1-3 hari"
-						berat = 40
-						biayaKiloan = berat * tarif
+					if jenisMember == 2 {
+						namaPaket = "Gold"
+						kuotaAwal = 40
+						hargaPaket = 252000
 					} else {
-						if opsiMember == 3 {
-							namaLayanan = "Member Platinum (kuota 100 kg, unlimited sampai kuota habis)"
-							estimasi = "1-3 hari"
-							berat = 100
-							biayaKiloan = berat * tarif
-						} else {
-							berat = InputPositif("Masukkan berat laundry (kg, harus > 0):")
-							if opsiMember == 4 {
-								pakaiKuota = 1
-								namaLayanan = "Member - Pakai Kuota (Cuci & Setrika)"
-								estimasi = "1-3 hari"
-								sisaKuota = InputKuota()
-								if berat <= sisaKuota {
-									kuotaTerpakai = berat
-									sisaKuotaBaru = sisaKuota - berat
-									kelebihanKg = 0
-									biayaKiloan = 0
-								} else {
-									kuotaTerpakai = sisaKuota
-									sisaKuotaBaru = 0
-									kelebihanKg = berat - sisaKuota
-									biayaKiloan = kelebihanKg * 7000
-								}
-							} else {
-								namaLayanan = "Member - Cuci & Setrika (diskon 10%)"
-								estimasi = "1-3 hari"
-								biayaKiloan = berat * tarif
-							}
-						}
+						namaPaket = "Platinum"
+						kuotaAwal = 100
+						hargaPaket = 630000
 					}
 				}
+				tujuanMember = PilihMenu(fmt.Sprint("Pilih transaksi Member ", namaPaket, ": 1. Beli Paket Member | 2. Hanya Menggunakan Kuota Member"), 2)
+				if tujuanMember == 1 {
+					namaLayanan = fmt.Sprint("Member ", namaPaket, " - Beli Paket (kuota ", kuotaAwal, " kg, unlimited sampai kuota habis)")
+					sisaKuota = kuotaAwal
+					biayaPaket = hargaPaket
+					pakaiSekarang = PilihMenu("Langsung pakai kuota untuk laundry hari ini? 1. Ya | 2. Tidak (simpan kuota)", 2)
+					if pakaiSekarang == 1 {
+						berat = InputPositif("Masukkan berat laundry yang dipakai (kg, harus > 0):")
+					} else {
+						berat = 0
+					}
+				} else {
+					namaLayanan = fmt.Sprint("Member ", namaPaket, " - Pakai Kuota (Cuci & Setrika)")
+					sisaKuota = InputKuota()
+					berat = InputPositif("Masukkan berat laundry yang dipakai (kg, harus > 0):")
+					biayaPaket = 0
+				}
+				if berat <= sisaKuota {
+					kuotaTerpakai = berat
+					sisaKuotaBaru = sisaKuota - berat
+					kelebihanKg = 0
+				} else {
+					kuotaTerpakai = sisaKuota
+					sisaKuotaBaru = 0
+					kelebihanKg = berat - sisaKuota
+				}
+				biayaKenaDiskon = kuotaTerpakai * tarif
+				biayaKiloan = biayaKenaDiskon + (kelebihanKg * 7000)
 			} else {
 				namaLayanan = "Tidak ada"
 				biayaKiloan = 0
@@ -118,7 +129,7 @@ func main() {
 			fmt.Println("Silakan tambah minimal 1 item satuan/karpet.")
 			tambahItem = 1
 		} else {
-			tambahItem = PilihMenu("Tambah item satuan/karpet: 1. Ya | 2. Tidak", 2)
+			tambahItem = PilihMenu("Tambah item satuan/karpet (tanpa diskon): 1. Ya | 2. Tidak", 2)
 		}
 		for tambahItem == 1 {
 			jenisItem = PilihMenu("Item: 1. Bed Cover Single (30k) | 2. Bed Cover Double (35k) | 3. Selimut (30k) | 4. Sprei (8k) | 5. Boneka (20k) | 6. Tas (20k) | 7. Karpet (15k/m^2)", 7)
@@ -171,17 +182,22 @@ func main() {
 			biayaItem = biayaItem + subtotalItem
 			tambahItem = PilihMenu("Tambah item lain: 1. Ya | 2. Tidak", 2)
 		}
-		subtotal = biayaKiloan + biayaItem
-		diskon = HitungDiskonMember(isMember, opsiMember, biayaKiloan)
+		diskon = HitungDiskonMember(isMember, biayaKenaDiskon)
 		if diskon > 0 {
-			ketDiskon = "Diskon Member 10% (Rp6300/kg)"
+			ketDiskon = "Diskon Member 10% khusus laundry kiloan (Rp6300/kg)"
 		} else {
-			if pakaiKuota == 1 {
-				ketDiskon = "Potong kuota member (diskon 10% di awal)"
+			if isMember == 1 && berat == 0 {
+				ketDiskon = "Beli paket member saja (belum ada laundry hari ini)"
 			} else {
-				ketDiskon = "Tidak ada (promo khusus member)"
+				if isMember == 1 && tujuanMember == 2 {
+					ketDiskon = "Kuota member habis (tarif reguler Rp7000/kg)"
+				} else {
+					ketDiskon = "Tidak ada (promo khusus member)"
+				}
 			}
 		}
+		biayaKiloanBersih = biayaKiloan - diskon
+		subtotal = biayaPaket + biayaKiloanBersih + biayaItem
 		antarJemput = PilihMenu("Antar-jemput (5km Rp7000, +Rp2000/5km): 1. Ya | 2. Tidak", 2)
 		if antarJemput == 1 {
 			jarak = InputPositif("Masukkan jarak antar-jemput (km, harus > 0):")
@@ -190,8 +206,8 @@ func main() {
 			jarak = 0
 			biayaAntar = 0
 		}
-		total = subtotal - diskon + biayaAntar
-		CetakStruk(nama, namaLayanan, estimasi, berat, tarif, pakaiKuota, kuotaTerpakai, sisaKuotaBaru, kelebihanKg, biayaKiloan, rincianItem, biayaItem, subtotal, ketDiskon, diskon, jarak, biayaAntar, total)
+		total = subtotal + biayaAntar
+		CetakStruk(nama, namaLayanan, estimasi, berat, tarif, pakaiKuota, kuotaTerpakai, sisaKuotaBaru, kelebihanKg, biayaPaket, biayaKiloan, biayaKiloanBersih, rincianItem, biayaItem, subtotal, ketDiskon, diskon, jarak, biayaAntar, total)
 		ulang = PilihMenu("Transaksi baru: 1. Ya | 2. Tidak", 2)
 	}
 	fmt.Println("Terima kasih!")
@@ -200,30 +216,30 @@ func main() {
 var scanner = bufio.NewScanner(os.Stdin)
 
 func bacaString() string {
-    if !scanner.Scan() {
-        os.Exit(0)
-    }
-    return strings.TrimSpace(scanner.Text())
+	if !scanner.Scan() {
+		os.Exit(0)
+	}
+	return strings.TrimSpace(scanner.Text())
 }
 
 func bacaInt() int {
-    for {
-        nilai, err := strconv.Atoi(bacaString())
-        if err == nil {
-            return nilai
-        }
-        fmt.Println("Masukkan bilangan bulat:")
-    }
+	for {
+		nilai, err := strconv.Atoi(bacaString())
+		if err == nil {
+			return nilai
+		}
+		fmt.Println("Masukkan bilangan bulat:")
+	}
 }
 
 func bacaReal() float64 {
-    for {
-        nilai, err := strconv.ParseFloat(
-            strings.ReplaceAll(bacaString(), ",", "."), 64,
-        )
-        if err == nil && !math.IsNaN(nilai) && !math.IsInf(nilai, 0) {
-            return nilai
-        }
-        fmt.Println("Masukkan angka yang valid:")
-    }
+	for {
+		nilai, err := strconv.ParseFloat(
+			strings.ReplaceAll(bacaString(), ",", "."), 64,
+		)
+		if err == nil && !math.IsNaN(nilai) && !math.IsInf(nilai, 0) {
+			return nilai
+		}
+		fmt.Println("Masukkan angka yang valid:")
+	}
 }
